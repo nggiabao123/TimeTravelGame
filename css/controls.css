@@ -1,0 +1,223 @@
+/* ==========================================================================
+   KẺ DU HÀNH THỜI KHÔNG - CSS/CONTROLS.CSS
+   CỤM ĐIỀU KHIỂN CẢM ỨNG MOBILE ARC LAYOUT, JOYSTICK ẢO & HIỆU ỨNG NHẤN NÚT
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   8. CỤM ĐIỀU KHIỂN CẢM ỨNG MOBILE ARC LAYOUT & HỆ THỐNG GIAO DIỆN CHẠM
+   -------------------------------------------------------------------------- */
+#touch-controls {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-touch-controls);
+  pointer-events: none;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#touch-joystick-zone {
+  position: absolute;
+  bottom: calc(20px + var(--safe-bottom));
+  left: calc(20px + var(--safe-left));
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: rgba(0, 229, 255, 0.04);
+  border: 1.5px dashed rgba(0, 229, 255, 0.25);
+  pointer-events: auto;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+#touch-joystick-knob {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 229, 255, 0.6) 0%, rgba(41, 121, 255, 0.4) 100%);
+  border: 2px solid var(--neon-cyan);
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.touch-action-cluster {
+  position: absolute;
+  bottom: calc(16px + var(--safe-bottom));
+  right: calc(16px + var(--safe-right));
+  width: 190px;
+  height: 190px;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.touch-btn {
+  position: absolute;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  color: #ffffff;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: pointer;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  transition: transform 0.06s ease, filter 0.08s ease;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+}
+
+.touch-btn:active {
+  transform: translate3d(0, 0, 0) scale(0.9);
+  filter: brightness(1.25);
+}
+
+.btn-touch-attack {
+  bottom: 12px;
+  right: 12px;
+  width: 72px;
+  height: 72px;
+  background: radial-gradient(circle, rgba(239, 68, 68, 0.45) 0%, rgba(185, 28, 28, 0.75) 100%);
+  border-color: #f87171;
+  box-shadow: 0 0 14px rgba(239, 68, 68, 0.5);
+  font-size: 1.4rem;
+}
+
+.btn-touch-attack .btn-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+  text-transform: uppercase;
+  color: #fee2e2;
+}
+
+.btn-touch-dash {
+  bottom: 96px;
+  right: 14px;
+  width: 52px;
+  height: 52px;
+  background: radial-gradient(circle, rgba(255, 171, 0, 0.4) 0%, rgba(217, 119, 6, 0.7) 100%);
+  border-color: #fbbf24;
+  box-shadow: 0 0 10px rgba(255, 171, 0, 0.4);
+  font-size: 1.15rem;
+}
+
+.btn-touch-dash .btn-label {
+  font-size: 0.55rem;
+  color: #fef3c7;
+}
+
+.btn-touch-time {
+  bottom: 84px;
+  right: 84px;
+  width: 52px;
+  height: 52px;
+  background: radial-gradient(circle, rgba(0, 229, 255, 0.45) 0%, rgba(2, 132, 199, 0.75) 100%);
+  border-color: #38bdf8;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.45);
+  font-size: 1.15rem;
+}
+
+.btn-touch-time .btn-label {
+  font-size: 0.55rem;
+  color: #e0f2fe;
+}
+
+.btn-touch-ultimate {
+  bottom: 12px;
+  right: 98px;
+  width: 54px;
+  height: 54px;
+  background: radial-gradient(circle, rgba(213, 0, 249, 0.45) 0%, rgba(147, 51, 234, 0.75) 100%);
+  border-color: #c084fc;
+  box-shadow: 0 0 12px rgba(213, 0, 249, 0.4);
+  font-size: 1.15rem;
+}
+
+.btn-touch-ultimate .btn-label {
+  font-size: 0.55rem;
+  color: #f3e8ff;
+}
+
+.touch-btn.cooldown::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+}
+
+.touch-btn .cooldown-timer {
+  position: absolute;
+  z-index: 3;
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 0 4px #000;
+}
+
+/* --------------------------------------------------------------------------
+   26. RESPONSIVE ĐIỆN THOẠI & XOAY NGANG (TOUCH CONTROLS COMPACT LANDSCAPE)
+   -------------------------------------------------------------------------- */
+@media (max-height: 520px) {
+  /* Giảm kích thước nút cảm ứng tránh chạm vào HUD */
+  .touch-action-cluster {
+    width: 155px;
+    height: 155px;
+    bottom: calc(6px + var(--safe-bottom));
+    right: calc(6px + var(--safe-right));
+  }
+
+  .btn-touch-attack {
+    width: 56px;
+    height: 56px;
+    font-size: 1.15rem;
+    bottom: 8px;
+    right: 8px;
+  }
+
+  .btn-touch-dash {
+    width: 40px;
+    height: 40px;
+    font-size: 0.95rem;
+    bottom: 74px;
+    right: 8px;
+  }
+
+  .btn-touch-time {
+    width: 40px;
+    height: 40px;
+    font-size: 0.95rem;
+    bottom: 66px;
+    right: 66px;
+  }
+
+  .btn-touch-ultimate {
+    width: 42px;
+    height: 42px;
+    font-size: 0.95rem;
+    bottom: 8px;
+    right: 74px;
+  }
+
+  #touch-joystick-zone {
+    width: 105px;
+    height: 105px;
+    bottom: calc(8px + var(--safe-bottom));
+    left: calc(8px + var(--safe-left));
+  }
+
+  #touch-joystick-knob {
+    width: 40px;
+    height: 40px;
+  }
+}
