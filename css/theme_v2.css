@@ -1,0 +1,508 @@
+/* ==========================================================================
+   KẺ DU HÀNH THỜI KHÔNG - CSS/THEME_V2.CSS
+   TACTICAL SCI-FI GLASSMORPHISM & ERA-REACTIVE THEME ENGINE (V2.0)
+   Tương thích 100% với base.css, controls.css, modals.css, admin_recap.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. HỆ THỐNG BIẾN MÀU ĐỘNG THEO KỶ NGUYÊN (ERA-REACTIVE VARIABLES)
+   -------------------------------------------------------------------------- */
+:root,
+body,
+#ui-layer {
+  --era-accent: #00e5ff;
+  --era-accent-rgb: 0, 229, 255;
+  --era-secondary: #2979ff;
+  --era-glow: rgba(0, 229, 255, 0.42);
+  --era-glow-soft: rgba(0, 229, 255, 0.16);
+  --era-border: rgba(0, 229, 255, 0.52);
+  --era-surface-tint: rgba(0, 229, 255, 0.08);
+  --glass-v2-bg: rgba(7, 13, 26, 0.78);
+  --glass-v2-edge: rgba(255, 255, 255, 0.14);
+}
+
+/* Kỷ Nguyên Quá Khứ (PAST - Vàng Hổ Phách Cổ Đại) */
+body[data-era="PAST"],
+#ui-layer[data-era="PAST"] {
+  --era-accent: #ffab00;
+  --era-accent-rgb: 255, 171, 0;
+  --era-secondary: #ff6d00;
+  --era-glow: rgba(255, 171, 0, 0.45);
+  --era-glow-soft: rgba(255, 171, 0, 0.16);
+  --era-border: rgba(255, 171, 0, 0.55);
+  --era-surface-tint: rgba(255, 171, 0, 0.09);
+}
+
+/* Kỷ Nguyên Hiện Tại (PRESENT - Xanh Cyan Lượng Tử) */
+body[data-era="PRESENT"],
+#ui-layer[data-era="PRESENT"] {
+  --era-accent: #00e5ff;
+  --era-accent-rgb: 0, 229, 255;
+  --era-secondary: #2979ff;
+  --era-glow: rgba(0, 229, 255, 0.45);
+  --era-glow-soft: rgba(0, 229, 255, 0.16);
+  --era-border: rgba(0, 229, 255, 0.52);
+  --era-surface-tint: rgba(0, 229, 255, 0.08);
+}
+
+/* Kỷ Nguyên Tương Lai (FUTURE - Tím Plasma Vũ Trụ) */
+body[data-era="FUTURE"],
+#ui-layer[data-era="FUTURE"] {
+  --era-accent: #d500f9;
+  --era-accent-rgb: 213, 0, 249;
+  --era-secondary: #7c4dff;
+  --era-glow: rgba(213, 0, 249, 0.48);
+  --era-glow-soft: rgba(213, 0, 249, 0.18);
+  --era-border: rgba(213, 0, 249, 0.58);
+  --era-surface-tint: rgba(213, 0, 249, 0.09);
+}
+
+/* --------------------------------------------------------------------------
+   2. NÂNG CẤP CHIỀU SÂU GLASSMORPHISM & VIỀN PHÁT SÁNG THEO KỶ NGUYÊN
+   -------------------------------------------------------------------------- */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(11, 19, 36, 0.84) 0%,
+    rgba(6, 11, 22, 0.92) 100%
+  );
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border-color: var(--era-border);
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.65),
+    0 0 14px var(--era-glow-soft),
+    inset 0 1px 0 var(--glass-v2-edge);
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+}
+
+.clean-currency-bar {
+  background: linear-gradient(
+    135deg,
+    rgba(8, 15, 30, 0.86) 0%,
+    rgba(13, 24, 46, 0.9) 100%
+  );
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border-color: var(--era-border);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.6),
+    0 0 12px var(--era-glow-soft),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.timeline-switcher {
+  background: linear-gradient(
+    135deg,
+    rgba(7, 13, 26, 0.88) 0%,
+    rgba(14, 22, 42, 0.92) 100%
+  );
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border-color: var(--era-border);
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.68),
+    0 0 16px var(--era-glow-soft),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.time-btn.active {
+  box-shadow:
+    0 0 12px var(--era-glow),
+    inset 0 0 8px rgba(255, 255, 255, 0.16);
+}
+
+.compact-drawer {
+  background: linear-gradient(
+    165deg,
+    rgba(9, 16, 32, 0.92) 0%,
+    rgba(5, 9, 20, 0.96) 100%
+  );
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border-color: var(--era-border);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.85),
+    0 0 22px var(--era-glow-soft),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.drawer-header {
+  border-bottom-color: var(--era-border);
+}
+
+.drawer-title {
+  color: var(--era-accent);
+  text-shadow: 0 0 8px var(--era-glow);
+}
+
+.compact-menu-trigger {
+  border-color: var(--era-border);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.6),
+    0 0 10px var(--era-glow-soft);
+}
+
+/* Lưới nút tính năng bên trong Drawer */
+.drawer-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.drawer-grid-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border-radius: 10px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    var(--era-surface-tint) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-main);
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.drawer-grid-btn span {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.drawer-grid-btn small {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: #e2e8f0;
+}
+
+/* --------------------------------------------------------------------------
+   3. MICRO-INTERACTIONS: HIỆU ỨNG VỆT SÁNG QUÉT NGANG (SHIMMER) TRÊN NÚT BẤM
+   -------------------------------------------------------------------------- */
+@keyframes tacticalShimmerSweep {
+  0% {
+    transform: translateX(-140%) skewX(-24deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-24deg);
+  }
+}
+
+.btn-action,
+.shop-trigger-btn,
+.icon-action-btn,
+.drawer-grid-btn {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--era-border);
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.btn-action::before,
+.shop-trigger-btn::before,
+.icon-action-btn::before,
+.drawer-grid-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.24) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-140%) skewX(-24deg);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.btn-action:hover,
+.shop-trigger-btn:hover,
+.icon-action-btn:hover,
+.drawer-grid-btn:hover {
+  border-color: var(--era-accent);
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.55),
+    0 0 12px var(--era-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn-action:hover::before,
+.shop-trigger-btn:hover::before,
+.icon-action-btn:hover::before,
+.drawer-grid-btn:hover::before,
+.btn-action:active::before,
+.shop-trigger-btn:active::before,
+.icon-action-btn:active::before,
+.drawer-grid-btn:active::before {
+  animation: tacticalShimmerSweep 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.drawer-grid-btn:active {
+  transform: scale(0.93);
+}
+
+/* --------------------------------------------------------------------------
+   4. LÀM SẮC NÉT VIỀN CÁC THẺ TRONG CỬA HÀNG (#shop-modal) & THANH TRẠNG THÁI
+   -------------------------------------------------------------------------- */
+#shop-modal .shop-container {
+  background: linear-gradient(
+    160deg,
+    rgba(9, 15, 30, 0.94) 0%,
+    rgba(5, 9, 19, 0.98) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid var(--era-border);
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.9),
+    0 0 24px var(--era-glow-soft),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+#shop-modal .weapon-card,
+#shop-modal .upgrade-card {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(16, 26, 48, 0.72) 0%,
+    rgba(8, 14, 28, 0.86) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 3px 0 0 var(--era-accent);
+  transition:
+    transform 0.16s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+#shop-modal .weapon-card:hover,
+#shop-modal .upgrade-card:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(22, 36, 66, 0.82) 0%,
+    rgba(10, 18, 36, 0.92) 100%
+  );
+  border-color: var(--era-border);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.6),
+    0 0 14px var(--era-glow-soft),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 3px 0 0 var(--era-accent);
+}
+
+/* Nâng cấp thanh trạng thái dưới đáy (HP, Shield, Rage) */
+.hud-bottom-center .bar-wrapper {
+  background: rgba(3, 7, 16, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.hud-bottom-center .rage-wrapper {
+  border: 1px solid rgba(213, 0, 249, 0.75);
+  box-shadow:
+    0 0 10px rgba(213, 0, 249, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.hud-bottom-center .shield-wrapper {
+  border: 1px solid rgba(0, 229, 255, 0.8);
+  box-shadow:
+    0 0 10px rgba(0, 229, 255, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.hud-bottom-center .hp-wrapper {
+  border: 1px solid rgba(255, 23, 68, 0.88);
+  box-shadow:
+    0 0 12px rgba(255, 23, 68, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* --------------------------------------------------------------------------
+   5. NÂNG CẤP CỤM PHÍM CẢM ỨNG (CONTROLS.CSS OVERRIDE - DUAL ENERGY RINGS)
+   -------------------------------------------------------------------------- */
+#touch-joystick-zone {
+  background: radial-gradient(
+    circle,
+    rgba(var(--era-accent-rgb), 0.1) 0%,
+    rgba(6, 12, 24, 0.45) 68%,
+    rgba(var(--era-accent-rgb), 0.16) 100%
+  );
+  border: 1.5px solid var(--era-border);
+  box-shadow:
+    0 0 18px var(--era-glow-soft),
+    inset 0 0 16px rgba(var(--era-accent-rgb), 0.15);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Vòng năng lượng lớp 2 bên trong Joystick Zone */
+#touch-joystick-zone::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  border: 1px dashed rgba(var(--era-accent-rgb), 0.45);
+  pointer-events: none;
+}
+
+#touch-joystick-zone::after {
+  content: "";
+  position: absolute;
+  inset: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+}
+
+#touch-joystick-knob {
+  background: radial-gradient(
+    circle at 35% 35%,
+    rgba(255, 255, 255, 0.85) 0%,
+    var(--era-accent) 45%,
+    var(--era-secondary) 100%
+  );
+  border: 2px solid #ffffff;
+  box-shadow:
+    0 0 14px var(--era-glow),
+    0 0 0 4px rgba(var(--era-accent-rgb), 0.22),
+    inset 0 2px 4px rgba(255, 255, 255, 0.65);
+  transition: box-shadow 0.2s ease, background 0.35s ease;
+}
+
+/* Vòng viền năng lượng 2 lớp & phản hồi nhấn cho cụm 4 phím kỹ năng */
+.touch-action-cluster .touch-btn {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-width: 1.5px;
+  transition:
+    transform 0.06s cubic-bezier(0.2, 0.9, 0.3, 1),
+    box-shadow 0.12s ease,
+    filter 0.1s ease;
+}
+
+/* Sử dụng ::before cho vòng viền năng lượng thứ 2 (giữ nguyên ::after cho .cooldown) */
+.touch-action-cluster .touch-btn::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.touch-action-cluster .touch-btn:active {
+  transform: translate3d(0, 0, 0) scale(0.88);
+  filter: brightness(1.3);
+}
+
+.btn-touch-attack {
+  box-shadow:
+    0 0 18px rgba(239, 68, 68, 0.55),
+    0 0 0 3px rgba(239, 68, 68, 0.22),
+    inset 0 2px 6px rgba(255, 255, 255, 0.25);
+}
+
+.btn-touch-attack:active {
+  box-shadow:
+    0 0 26px rgba(248, 113, 113, 0.9),
+    0 0 0 5px rgba(239, 68, 68, 0.38);
+}
+
+.btn-touch-dash {
+  box-shadow:
+    0 0 14px rgba(255, 171, 0, 0.48),
+    0 0 0 2.5px rgba(255, 171, 0, 0.2),
+    inset 0 1px 4px rgba(255, 255, 255, 0.25);
+}
+
+.btn-touch-dash:active {
+  box-shadow:
+    0 0 22px rgba(251, 191, 36, 0.85),
+    0 0 0 4px rgba(255, 171, 0, 0.35);
+}
+
+.btn-touch-time {
+  border-color: var(--era-accent);
+  box-shadow:
+    0 0 16px var(--era-glow),
+    0 0 0 2.5px var(--era-glow-soft),
+    inset 0 1px 4px rgba(255, 255, 255, 0.28);
+}
+
+.btn-touch-time:active {
+  box-shadow:
+    0 0 24px var(--era-accent),
+    0 0 0 4.5px var(--era-glow);
+}
+
+.btn-touch-ultimate {
+  box-shadow:
+    0 0 16px rgba(213, 0, 249, 0.5),
+    0 0 0 2.5px rgba(213, 0, 249, 0.22),
+    inset 0 1px 4px rgba(255, 255, 255, 0.25);
+}
+
+.btn-touch-ultimate:active {
+  box-shadow:
+    0 0 24px rgba(213, 0, 249, 0.9),
+    0 0 0 4.5px rgba(213, 0, 249, 0.38);
+}
+
+/* --------------------------------------------------------------------------
+   6. TƯƠNG THÍCH TUYỆT ĐỐI CHẾ ĐỘ 120HZ (.ultra-performance-mode)
+   (Triệt tiêu 100% hiệu ứng GPU đắt đỏ để giữ FPS tối đa trên máy yếu)
+   -------------------------------------------------------------------------- */
+.ultra-performance-mode,
+.ultra-performance-mode *,
+.ultra-performance-mode *::before,
+.ultra-performance-mode *::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+.ultra-performance-mode .btn-action::before,
+.ultra-performance-mode .shop-trigger-btn::before,
+.ultra-performance-mode .icon-action-btn::before,
+.ultra-performance-mode .drawer-grid-btn::before {
+  display: none !important;
+}
+
+.ultra-performance-mode .glass-panel,
+.ultra-performance-mode .clean-currency-bar,
+.ultra-performance-mode .timeline-switcher,
+.ultra-performance-mode .compact-drawer,
+.ultra-performance-mode #shop-modal .shop-container {
+  background: #090e1a !important;
+}

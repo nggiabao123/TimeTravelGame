@@ -20,11 +20,12 @@
   <link rel="stylesheet" href="css/controls.css">
   <link rel="stylesheet" href="css/modals.css">
   <link rel="stylesheet" href="css/admin_recap.css">
+  <link rel="stylesheet" href="css/theme_v2.css">
 
   <link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon">
   <link rel="icon" type="image/jpeg" href="assets/chem_2.jpg">
 </head>
-<body>
+<body data-era="PRESENT">
 
   <!-- Canvas hiển thị đồ họa game chính -->
   <canvas id="gameCanvas"></canvas>
@@ -455,7 +456,7 @@
             </div>
           </div>
 
-          <!-- PHÂN VNG 3: VŨ KHÍ & VẬT PHẨM ĐẶC BIỆT -->
+          <!-- PHÂN VÙNG 3: VŨ KHÍ & VẬT PHẨM ĐẶC BIỆT -->
           <div>
             <span style="display: block; font-size: 12px; font-weight: bold; color: #a78bfa; text-transform: uppercase; margin-bottom: 8px;">
               ⚔️ Trang Bị &amp; Chỉ Số Nổi Bật
@@ -1295,6 +1296,7 @@
   <script src="js/combat/combat_skills.js"></script>
   <script src="js/combat/enemies_ai.js"></script>
   <script src="js/combat/bosses.js"></script>
+  <script src="js/combat/combat_v2_mechanics.js"></script>
 
   <!-- 3. Systems & Modes -->
   <script src="js/systems/sys_inventory.js"></script>
@@ -1306,9 +1308,52 @@
   <script src="js/modes/abyss_tower.js"></script>
   <script src="js/modes/bounties.js"></script>
 
-  <!-- 4. Controls & Main Entry -->
+  <!-- 4. Controls, VFX Enhancer & Main Entry -->
   <script src="js/controls/input_touch.js"></script>
   <script src="js/controls/input_keyboard.js"></script>
+  <script src="js/systems/sys_vfx_enhancer.js"></script>
   <script src="js/core/main.js"></script>
+
+  <!-- 5. Đồng Bộ Theme Động Theo Kỷ Nguyên (Era-Reactive UI Sync) -->
+  <script>
+    (function () {
+      'use strict';
+
+      function applyEraTheme(era) {
+        const validEra = (era === 'PAST' || era === 'PRESENT' || era === 'FUTURE' || era === 'VOID') ? era : 'PRESENT';
+        if (document.body && document.body.getAttribute('data-era') !== validEra) {
+          document.body.setAttribute('data-era', validEra);
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', function () {
+        if (window.Game && window.Game.Systems && typeof window.Game.Systems.switchTimeline === 'function') {
+          const origSwitchTimeline = window.Game.Systems.switchTimeline;
+          window.Game.Systems.switchTimeline = function (targetEra) {
+            const res = origSwitchTimeline.apply(this, arguments);
+            applyEraTheme(targetEra);
+            return res;
+          };
+        }
+
+        const timelineBadge = document.getElementById('timeline-badge');
+        if (timelineBadge && typeof MutationObserver !== 'undefined') {
+          const observer = new MutationObserver(function () {
+            const stateEra = window.Game && window.Game.state && (window.Game.state.timeline || window.Game.state.currentEra);
+            if (stateEra) {
+              applyEraTheme(stateEra);
+            } else if (timelineBadge.classList.contains('badge-past')) {
+              applyEraTheme('PAST');
+            } else if (timelineBadge.classList.contains('badge-future')) {
+              applyEraTheme('FUTURE');
+            } else {
+              applyEraTheme('PRESENT');
+            }
+          });
+          observer.observe(timelineBadge, { attributes: true, childList: true, characterData: true, subtree: true });
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
